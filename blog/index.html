@@ -1,0 +1,12 @@
+---
+layout: default
+title: Writing
+description: Articles about my projects.
+---
+<h1>Writing</h1>
+<p class="post-meta">Notes and write-ups about things I build.</p>
+{%- if site.posts.size > 0 %}
+{% include post-list.html posts=site.posts %}
+{%- else %}
+<p>Nothing published yet.</p>
+{%- endif %}

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Local preview at http://localhost:${PORT:-4000} — includes drafts, rebuilds on save.
+# Another port: PORT=4100 bin/preview
+# Runs the same Jekyll/plugin versions as GitHub Pages inside a Ruby container,
+# so nothing needs installing on the host except podman (or docker).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+engine=$(command -v podman || command -v docker || true)
+[ -n "$engine" ] || { echo "podman or docker is required" >&2; exit 1; }
+
+exec "$engine" run --rm -it \
+  -p "${PORT:-4000}":4000 -p 35729:35729 \
+  -v "$PWD":/site -w /site \
+  -v mariusz-au-gems:/usr/local/bundle \
+  docker.io/library/ruby:3.3 \
+  sh -c 'bundle install --quiet && bundle exec jekyll serve --host 0.0.0.0 --drafts --livereload --force_polling "$@"' -- "$@"
