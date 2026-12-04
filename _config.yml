@@ -1,0 +1,48 @@
+title: Mariusz Dubielecki
+tagline: Backend Engineer, Sydney
+description: Backend engineer in Sydney. Java, Spring, distributed systems, cloud and Kubernetes.
+url: https://mariusz.au
+baseurl: ""
+lang: en
+
+author:
+  name: Mariusz Dubielecki
+  email: hi@mariusz.au
+
+social:
+  name: Mariusz Dubielecki
+  links:
+    - https://www.linkedin.com/in/dubielecki/
+    - https://github.com/cranberrysoft
+
+# Articles live at /blog/<slug>/
+permalink: /blog/:title/
+timezone: Australia/Sydney
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - bin/
+  - vendor/
+  - .bundle/
