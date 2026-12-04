@@ -23,6 +23,12 @@ tags: [kubernetes, java]
 
 Images go in `assets/img/` and are referenced as `/assets/img/name.png`.
 
+### With Claude Code
+
+The `blog-post` skill (`.claude/skills/blog-post/SKILL.md`) holds the conventions above plus the
+voice, a privacy check for home-lab details and a final editing pass. In this repo, ask Claude Code
+to "start a blog post about …" or "review my draft", or run `/blog-post`.
+
 ## Layout
 
 | Path | What |
@@ -36,5 +42,6 @@ Images go in `assets/img/` and are referenced as `/assets/img/name.png`.
 | `_config.yml` | Site settings and plugins (feed, SEO tags, sitemap) |
 | `bin/preview` | Local preview in a container |
 | `.github/workflows/pages.yml` | Build on every PR, deploy on `main` |
+| `.claude/skills/blog-post/` | Claude Code skill for writing and publishing articles (not part of the site) |
 
 Also generated: `/feed.xml` (RSS/Atom) and `/sitemap.xml`.
