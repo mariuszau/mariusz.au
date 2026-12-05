@@ -58,7 +58,7 @@ The cluster is two machines:
 They live on a shelf in a small rack I 3D-printed, together with the rest of the gear. An
 unmanaged PoE (Power over Ethernet) switch connects it all.
 
-![A small 3D-printed rack with black frames on a blue base, sitting on a wooden shelf. It holds a mini PC at the bottom and several smaller devices above it, with power and network cables running down the side.](/assets/img/kubernetes-at-home-in-git/rack.jpg){: style="max-width: 420px; display: block; margin: 0 auto;"}
+![A small 3D-printed rack with black frames on a blue base, sitting on a wooden shelf. It holds a mini PC at the bottom and several smaller devices above it, with power and network cables running down the side.](/assets/img/kubernetes-at-home-in-git/rack.jpg){: style="width: 420px; max-width: 100%; display: block; margin: 0 auto;"}
 
 Both run [k3s](https://k3s.io), a lightweight, certified Kubernetes distribution. It packs the
 whole control plane into one process and uses SQLite instead of etcd by default, which suits
