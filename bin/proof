@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run HTMLProofer on an already built _site. Used by bin/check and the Pages workflow.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec bundle exec htmlproofer _site \
+  --disable-external \
+  --checks "Links,Images,Scripts,Favicon,OpenGraph" \
+  --no-ignore-empty-alt
