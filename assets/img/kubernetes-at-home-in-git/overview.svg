@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 712" role="img" aria-labelledby="t d">
+  <title id="t">How changes reach my home cluster</title>
+  <desc id="d">Renovate and I open pull requests against one GitHub repository, where GitHub Actions checks them. The Flux image bot commits new image tags directly to the main branch. Flux inside the cluster pulls the main branch and applies it. The cluster's parts are grouped as infrastructure, security, observability and apps. Alerts go to Slack.</desc>
+  <style>
+    .bg { fill: #faf8f5; }
+    .box { fill: #ffffff; stroke: #cfc8bf; stroke-width: 1.5; }
+    .band { fill: #f1ede7; stroke: none; }
+    .hl { fill: #fbe9ec; stroke: #b4233c; stroke-width: 1.5; }
+    .t { font: 600 15px ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; fill: #1d1b19; }
+    .s { font: 400 13px ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; fill: #6b655e; }
+    .h { font: 400 20px ui-serif, Georgia, "Times New Roman", serif; fill: #1d1b19; }
+    .a { stroke: #b4233c; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    .ah { fill: #b4233c; }
+    .al { font: 400 13px ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; fill: #b4233c; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141312; }
+      .box { fill: #1e1c1a; stroke: #3a3632; }
+      .band { fill: #26231f; }
+      .hl { fill: #2f1a1e; stroke: #e0627a; }
+      .t, .h { fill: #ece8e3; }
+      .s { fill: #9c958c; }
+      .a { stroke: #e0627a; }
+      .ah { fill: #e0627a; }
+      .al { fill: #e0627a; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ah" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="640" height="712" rx="12"/>
+
+  <!-- Authors -->
+  <rect class="box" x="20" y="20" width="186" height="62" rx="8"/>
+  <text class="t" x="113" y="46" text-anchor="middle">Me</text>
+  <text class="s" x="113" y="66" text-anchor="middle">new apps, config changes</text>
+
+  <rect class="box" x="227" y="20" width="186" height="62" rx="8"/>
+  <text class="t" x="320" y="46" text-anchor="middle">Renovate</text>
+  <text class="s" x="320" y="66" text-anchor="middle">Helm chart, k3s updates</text>
+
+  <rect class="box" x="434" y="20" width="186" height="62" rx="8"/>
+  <text class="t" x="527" y="46" text-anchor="middle">Flux image bot</text>
+  <text class="s" x="527" y="66" text-anchor="middle">new image tags</text>
+
+  <path class="a" d="M113,82 L113,122"/>
+  <path class="a" d="M320,82 L320,122"/>
+  <path class="a" d="M527,82 L527,122"/>
+  <text class="al" x="150" y="108">pull requests</text>
+  <text class="al" x="536" y="108">commit</text>
+
+  <!-- GitHub -->
+  <rect class="box" x="20" y="126" width="600" height="130" rx="10"/>
+  <text class="h" x="40" y="156">GitHub — one private repository</text>
+  <rect class="band" x="40" y="172" width="270" height="66" rx="6"/>
+  <text class="t" x="56" y="198">GitHub Actions checks</text>
+  <text class="s" x="56" y="220">render manifests, validate schemas</text>
+  <rect class="hl" x="330" y="172" width="270" height="66" rx="6"/>
+  <text class="t" x="346" y="198">main branch</text>
+  <text class="s" x="346" y="220">the desired state of the cluster</text>
+  <path class="a" d="M310,205 L328,205"/>
+
+  <path class="a" d="M465,256 L465,300"/>
+  <text class="al" x="476" y="284">Flux pulls and applies</text>
+
+  <!-- Cluster -->
+  <rect class="box" x="20" y="304" width="600" height="312" rx="10"/>
+  <text class="h" x="40" y="334">Home cluster — k3s, two nodes</text>
+
+  <rect class="hl" x="40" y="350" width="560" height="44" rx="6"/>
+  <text class="t" x="56" y="377">Flux</text>
+  <text class="s" x="104" y="377">keeps the cluster matching main, every few minutes</text>
+
+  <rect class="band" x="40" y="404" width="560" height="44" rx="6"/>
+  <text class="t" x="56" y="431">Apps</text>
+  <text class="s" x="160" y="431">Home Assistant, photos, my own projects</text>
+
+  <rect class="band" x="40" y="456" width="560" height="44" rx="6"/>
+  <text class="t" x="56" y="483">Observability</text>
+  <text class="s" x="160" y="483">Prometheus, Grafana, Loki, Alertmanager</text>
+
+  <rect class="band" x="40" y="508" width="560" height="44" rx="6"/>
+  <text class="t" x="56" y="535">Security</text>
+  <text class="s" x="160" y="535">Sealed Secrets, Trivy, Falco, network policies</text>
+
+  <rect class="band" x="40" y="560" width="560" height="44" rx="6"/>
+  <text class="t" x="56" y="587">Infrastructure</text>
+  <text class="s" x="160" y="587">Longhorn storage, ingress, certificates, DB operators</text>
+
+  <path class="a" d="M320,616 L320,652"/>
+  <text class="al" x="332" y="640">alerts</text>
+
+  <rect class="box" x="220" y="656" width="200" height="40" rx="8"/>
+  <text class="t" x="320" y="681" text-anchor="middle">Slack</text>
+</svg>
